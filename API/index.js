@@ -17,7 +17,7 @@ main()
     console.log(err);
 })
 async function main(){
-await mongoose.connect('mongodb://127.0.0.1:27017/airbnb')
+await mongoose.connect('mongodb://127.0.0.1:27017/airbnb');
 }
 
 
@@ -32,31 +32,42 @@ app.use(cors)
 app.get('/',(req,res)=>{
     res.send("test ok");
 })
-app.post("api/register", async (req,res)=> {
+app.post("/api/register", async (req,res)=> {
     const{name,email,password}=req.body;
-    try{
-     const userDoc= new User({
-        name,
-        email,
-        password,
-     })
+    await User.insertOne({name:name,email:email,password:password})
+
+
+
+
+
+
+
+
+
+
+    // try{
+    //  const userDoc= new User({
+    //     name,
+    //     email,
+    //     password,
+    //  })
     //  await User.insertMany([userDoc])
     //  userDoc.save()
     //  .then((res)=>{
     //     console.log("Your userDoc is created");
-          res.json(userDoc);
+        //   res.json(userDoc);
     //  })
     //  .catch((err)=>{
     //     console.log(err);
     //  })
-}
-    catch(e){
-        res.status(422).json(e);
+// }
+//     catch(e){
+//         res.status(422).json(e);
     // res.json({userDoc});
     // UserModel.create(req.body)
     // .then(employees=> res.json(employees))
     // .catch(err=>res.json(err))
-    }
+    // }
 })
 
 app.post("api/login", async (req,res)=>{
