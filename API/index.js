@@ -18,6 +18,8 @@ app.use(express.urlencoded({ extended: true }));
 // const jwtSecret='A947921804820RTY';
 
 
+const MONGO_URL = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/airbnb';
+
 main()
     .then(() => {
         console.log("connection successfull");
@@ -26,7 +28,7 @@ main()
         console.log(err);
     })
 async function main() {
-    await mongoose.connect('mongodb://127.0.0.1:27017/airbnb');
+    await mongoose.connect(MONGO_URL);
 }
 
 // const corsOptions={
@@ -293,6 +295,12 @@ app.delete("/bookings/:id", async (req, res) => {
 
 
 
-app.listen(8080, (req, res) => {
-    console.log("app is listening on port 8080");
-});
+// Only listen when running locally (not on Vercel)
+if (process.env.VERCEL !== '1') {
+    app.listen(8080, () => {
+        console.log("app is listening on port 8080");
+    });
+}
+
+// Export for Vercel serverless
+module.exports = app;

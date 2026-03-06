@@ -16,7 +16,7 @@ import { UserContextProvider } from "./UserContext.jsx";
 import {AnotherPage} from './pages/AnotherPage.jsx';
 import { SearchContextProvider } from "./SearchContext.jsx";
 
-axios.defaults.baseURL = 'http://localhost:8080';
+axios.defaults.baseURL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 axios.defaults.withCredentials = true;
 function App() {
 
