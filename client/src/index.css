@@ -2,4 +2,99 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  .glass {
+    @apply bg-gray-900 bg-opacity-60 backdrop-blur-lg border border-gray-700 shadow-xl;
+  }
 
+  .glass-card {
+    @apply bg-gray-800 bg-opacity-50 backdrop-blur-md border border-gray-700 shadow-2xl rounded-2xl transition-all duration-300 hover:shadow-cyan-500/20 hover:border-gray-600;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-pink-500;
+  }
+}
+
+body {
+  @apply bg-gray-900 text-gray-100 antialiased selection:bg-primary selection:text-white transition-colors duration-500 font-sans;
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(245, 56, 93, 0.05), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(45, 212, 191, 0.05), transparent 25%);
+}
+
+input,
+textarea {
+  @apply bg-gray-800 border border-gray-700 text-gray-100 focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 placeholder-gray-500 rounded-2xl px-4 py-2 outline-none w-full;
+}
+
+button {
+  @apply transition-transform active:scale-95 duration-200;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Slide down animation for dropdown */
+@keyframes slideDown {
+  0% { opacity: 0; transform: translateY(-8px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-slide-down {
+  animation: slideDown 0.2s ease-out forwards;
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(245, 56, 93, 0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Bounce subtle */
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+/* Custom scrollbar for panels */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 99px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
