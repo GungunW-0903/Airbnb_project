@@ -21,24 +21,35 @@ app.use(express.urlencoded({ extended: true }));
 
 const MONGO_URL = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/airbnb';
 
-main()
-    .then(() => {
-        console.log("connection successfull");
-    })
-    .catch((err) => {
-        console.log(err);
-    })
-async function main() {
-    await mongoose.connect(MONGO_URL);
+// Cache the connection promise so we only connect once per serverless instance
+let connPromise = null;
+function connectDB() {
+    if (!connPromise) {
+        connPromise = mongoose.connect(MONGO_URL).then(() => {
+            console.log("connection successfull");
+        }).catch((err) => {
+            connPromise = null; // reset so next request retries
+            console.log("DB connection error:", err);
+            throw err;
+        });
+    }
+    return connPromise;
 }
 
-// const corsOptions={
-//     credentials:true,
-//     origin:'https://127.0.0.1:5173',
-//     optionsSuccessStatus:200
-// };
-// app.use(cors(corsOptions));
+// Start connecting immediately (helps in non-serverless environments)
+connectDB();
+
 app.use(cors());
+
+// Middleware: ensure DB is connected before handling any request
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        res.status(500).json({ error: 'Database connection failed' });
+    }
+});
 
 // app.options('*',cors(corsOptions));
 
@@ -50,6 +61,14 @@ app.use(cors());
 
 app.get('/', (req, res) => {
     res.send("test ok");
+})
+
+app.get('/debug-db', (req, res) => {
+    res.json({
+        mongoState: mongoose.connection.readyState,
+        // 0=disconnected, 1=connected, 2=connecting, 3=disconnecting
+        mongoURL_set: !!process.env.MONGO_URL,
+    });
 })
 app.post("/api/register", async (req, res) => {
     const { name, email, password } = req.body;
