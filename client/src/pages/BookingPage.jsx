@@ -10,8 +10,9 @@ export function BookingPage() {
   const [showCancel, setShowCancel] = useState(false);
   const [cancelling, setCancelling] = useState(false);
 
+  const VITE_API=process.env.VITE_API_URL
   useEffect(() => {
-    fetch(`http://localhost:8080/bookings/${id}`)
+    fetch(`${VITE_API}/bookings/${id}`)
       .then(res => res.json())
       .then(data => setBookings(data));
   }, [id]);
@@ -27,10 +28,11 @@ export function BookingPage() {
   const tripStarted = daysUntilTrip <= 0;
   const tripEnded = differenceInCalendarDays(new Date(), new Date(bookings.checkOut)) > 0;
 
+
   async function handleCancel() {
     setCancelling(true);
     try {
-      await fetch(`http://localhost:8080/bookings/${id}`, { method: 'DELETE' });
+      await fetch(`${VITE_API}/bookings/${id}`, { method: 'DELETE' });
       navigate(-1);
     } catch (e) {
       console.error(e);

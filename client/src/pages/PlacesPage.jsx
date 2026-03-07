@@ -15,10 +15,11 @@ export function PlacesPage() {
    const [maxGuests, setMaxGuests] = useState(1);
    const [redirect, setRedirect] = useState(false);
    const [price, setPrice] = useState(100);
+    const vite=process.env.VITE_API_URL;
 
    useEffect(() => {
       if (action === 'new') return;
-      fetch(`http://127.0.0.1:8080/places/${action}`)
+      fetch(`${vite}/places/${action}`)
          .then(response => response.json())
          .then(data => {
             setTitle(data.title);
@@ -52,7 +53,7 @@ export function PlacesPage() {
       const cleanedPhotos = addedPhotos.filter(p => p && p.trim() !== '');
       const placeData = { title, address, addedPhotos: cleanedPhotos, description, perks, extraInfo, checkIn, checkOut, maxGuests, price };
       try {
-         const response = await fetch("http://127.0.0.1:8080/places", {
+         const response = await fetch(`${vite}/places`, {
             method: "POST",
             body: JSON.stringify({ ...placeData }),
             headers: { "Content-type": "application/json; charset=UTF-8" }

@@ -7,9 +7,10 @@ export function SecondPage() {
     const { id } = useParams();
     const { ready, user } = useContext(UserContext);
     const [place, setPlace] = useState([]);
+    const vite=process.env.VITE_API_URL;
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8080/places')
+        fetch(`${vite}/places`)
             .then(response => response.json())
             .then(data => setPlace(data));
     }, []);

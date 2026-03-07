@@ -9,12 +9,13 @@ export default function RegisterPage() {
     const [loading, setLoading] = useState(false);
     const [redirect, setRedirect] = useState(false);
     const { setUser } = useContext(UserContext);
+    const vite=process.env.VITE_API_URL;
 
     async function registerUser(ev) {
         ev.preventDefault();
         setLoading(true);
         try {
-            const response = await fetch("http://localhost:8080/api/register", {
+            const response = await fetch(`${vite}/api/register`, {
                 method: "POST",
                 body: JSON.stringify({
                     name: name,

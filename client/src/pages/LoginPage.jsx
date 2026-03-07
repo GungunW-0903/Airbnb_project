@@ -8,12 +8,13 @@ export default function LoginPage() {
     const [redirect, setRedirect] = useState(false);
     const [loading, setLoading] = useState(false);
     const { setUser } = useContext(UserContext);
+    const vite=process.env.VITE_API_URL;
 
     async function handleLoginSubmit(ev) {
         ev.preventDefault();
         setLoading(true);
         try {
-            const response = await fetch('http://localhost:8080/login', {
+            const response = await fetch(`${vite}/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

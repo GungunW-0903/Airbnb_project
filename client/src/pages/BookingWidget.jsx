@@ -17,13 +17,15 @@ export default function BookingWidget() {
     const [redirect, setRedirect] = useState('');
     const [bookingId, setBookingId] = useState(null);
 
+    const vite=process.env.VITE_API_URL;
+
     let numberOfNights = 0;
     if (checkIn && checkOut) {
         numberOfNights = differenceInCalendarDays(new Date(checkOut), new Date(checkIn));
     }
 
     useEffect(() => {
-        fetch(`http://127.0.0.1:8080/places/${id}`)
+        fetch(`${vite}/places/${id}`)
             .then(response => response.json())
             .then(data => setPlace(data));
     }, [id]);
@@ -32,8 +34,7 @@ export default function BookingWidget() {
 
     async function bookThisPlace() {
         if (!place) return;
-
-        const response = await fetch("http://127.0.0.1:8080/bookings", {
+        const response = await fetch(`${vite}/bookings`, {
             method: "POST",
             body: JSON.stringify({
                 checkIn, checkOut, numberOfGuests, name, phone,
