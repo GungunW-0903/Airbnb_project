@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { differenceInCalendarDays, format } from "date-fns";
 import { UserContext } from "../UserContext.jsx";
 import PlaceImg from "../PlaceImg.jsx";
-const vite=process.env.VITE_API_URL;
+const vite=import.meta.env.VITE_API_URL;
 export function BookingsPage() {
   const [bookings, setBookings] = useState([]);
   const { name } = useParams();
@@ -11,8 +11,12 @@ export function BookingsPage() {
 
   useEffect(() => {
     fetch(`${vite}/showbookings/${name}`)
-      .then(res => res.json())
-      .then(data => setBookings(data));
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to fetch bookings');
+        return res.json();
+      })
+      .then(data => setBookings(data))
+      .catch(err => console.error(err));
   }, [name]);
 
   return (

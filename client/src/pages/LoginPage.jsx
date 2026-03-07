@@ -8,7 +8,7 @@ export default function LoginPage() {
     const [redirect, setRedirect] = useState(false);
     const [loading, setLoading] = useState(false);
     const { setUser } = useContext(UserContext);
-    const vite=process.env.VITE_API_URL;
+    const vite=import.meta.env.VITE_API_URL;
 
     async function handleLoginSubmit(ev) {
         ev.preventDefault();

@@ -44,14 +44,18 @@ export default function IndexPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const { user } = useContext(UserContext);
   const { location, checkIn, checkOut, guests } = useContext(SearchContext);
-    const vite=process.env.VITE_API_URL;
+    const vite=import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     async function fetchPlaces() {
-      const response = await fetch(`${vite}/places`);
-      if (response.ok) {
-        const data = await response.json();
-        setPlaces(data);
+      try {
+        const response = await fetch(`${vite}/places`);
+        if (response.ok) {
+          const data = await response.json();
+          setPlaces(data);
+        }
+      } catch (err) {
+        console.error('Failed to fetch places:', err);
       }
       setLoaded(true);
     }

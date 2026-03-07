@@ -15,12 +15,15 @@ export function PlacesPage() {
    const [maxGuests, setMaxGuests] = useState(1);
    const [redirect, setRedirect] = useState(false);
    const [price, setPrice] = useState(100);
-    const vite=process.env.VITE_API_URL;
+    const vite=import.meta.env.VITE_API_URL;
 
    useEffect(() => {
       if (action === 'new') return;
       fetch(`${vite}/places/${action}`)
-         .then(response => response.json())
+         .then(response => {
+            if (!response.ok) throw new Error('Failed to fetch place');
+            return response.json();
+         })
          .then(data => {
             setTitle(data.title);
             setAddress(data.address);

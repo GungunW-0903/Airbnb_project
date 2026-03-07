@@ -9,7 +9,7 @@ export default function RegisterPage() {
     const [loading, setLoading] = useState(false);
     const [redirect, setRedirect] = useState(false);
     const { setUser } = useContext(UserContext);
-    const vite=process.env.VITE_API_URL;
+    const vite=import.meta.env.VITE_API_URL;
 
     async function registerUser(ev) {
         ev.preventDefault();

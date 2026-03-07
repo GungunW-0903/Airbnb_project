@@ -7,12 +7,16 @@ export function SecondPage() {
     const { id } = useParams();
     const { ready, user } = useContext(UserContext);
     const [place, setPlace] = useState([]);
-    const vite=process.env.VITE_API_URL;
+    const vite=import.meta.env.VITE_API_URL;
 
     useEffect(() => {
         fetch(`${vite}/places`)
-            .then(response => response.json())
-            .then(data => setPlace(data));
+            .then(response => {
+                if (!response.ok) throw new Error('Failed to fetch places');
+                return response.json();
+            })
+            .then(data => setPlace(data))
+            .catch(err => console.error(err));
     }, []);
 
     if (!place) return (

@@ -10,11 +10,15 @@ export function BookingPage() {
   const [showCancel, setShowCancel] = useState(false);
   const [cancelling, setCancelling] = useState(false);
 
-  const VITE_API=process.env.VITE_API_URL
+  const VITE_API = import.meta.env.VITE_API_URL
   useEffect(() => {
     fetch(`${VITE_API}/bookings/${id}`)
-      .then(res => res.json())
-      .then(data => setBookings(data));
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to fetch booking');
+        return res.json();
+      })
+      .then(data => setBookings(data))
+      .catch(err => console.error(err));
   }, [id]);
 
   if (!bookings) return (

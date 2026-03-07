@@ -17,7 +17,7 @@ export default function BookingWidget() {
     const [redirect, setRedirect] = useState('');
     const [bookingId, setBookingId] = useState(null);
 
-    const vite=process.env.VITE_API_URL;
+    const vite=import.meta.env.VITE_API_URL;
 
     let numberOfNights = 0;
     if (checkIn && checkOut) {
@@ -26,8 +26,12 @@ export default function BookingWidget() {
 
     useEffect(() => {
         fetch(`${vite}/places/${id}`)
-            .then(response => response.json())
-            .then(data => setPlace(data));
+            .then(response => {
+                if (!response.ok) throw new Error('Failed to fetch place');
+                return response.json();
+            })
+            .then(data => setPlace(data))
+            .catch(err => console.error(err));
     }, [id]);
 
     if (!place) return <div className="text-gray-400 text-center py-10">Loading...</div>;
@@ -46,6 +50,7 @@ export default function BookingWidget() {
                 "Content-type": "application/json; charset=UTF-8"
             }
         });
+        if (!response.ok) throw new Error('Failed to create booking');
         const data = await response.json();
         console.log(data);
         setBookingId(data.place);
