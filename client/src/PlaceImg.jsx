@@ -16,6 +16,7 @@ export default function PlaceImg({ place, className = null }) {
                     src={place.photos[0]}
                     alt={place.title || "Place"}
                     loading="lazy"
+                    referrerPolicy="no-referrer"
                 />
             )}
         </div>
