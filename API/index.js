@@ -297,7 +297,7 @@ app.delete("/bookings/:id", async (req, res) => {
 
 // Only listen when running locally (not on Vercel)
 if (process.env.VERCEL !== '1') {
-    app.listen(8080, () => {
+    app.listen(process.env.PORT || 8080, () => {
         console.log("app is listening on port 8080");
     });
 }
